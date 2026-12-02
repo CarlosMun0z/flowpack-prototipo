@@ -674,6 +674,24 @@
         // Alertas Operacionales Reconocidas
         resolvedAlerts: [],
 
+        // HU-25 · Valoraciones y reclamos emitidos por los exportadores (aislados por RLS)
+        feedback: [
+          {
+            id: 'VAL-2026-001',
+            type: 'VALORACIÓN',
+            exporter: 'Valle Sur S.A.',
+            author: 'Valle Sur S.A.',
+            reference: 'Orden de Embarque #501',
+            rating: 5,
+            category: 'Servicio general',
+            priority: '',
+            description: 'Excelente coordinación en la liberación del embarque y trazabilidad clara de los pallets.',
+            status: 'REGISTRADA',
+            createdAt: '24 Nov 2026 · 11:05',
+            resolution: '',
+          },
+        ],
+
         // Bitácora Inmutable en Vivo
         auditLogs: [
           {
@@ -750,6 +768,7 @@
 
           warehouseSearch: '',
           exporterSearch: '',
+          exporterFeedbackFilter: 'TODOS',
         },
       };
     }
@@ -797,6 +816,7 @@
       clean.waybills = [];
       clean.sqliteQueue = [];
       clean.resolvedAlerts = [];
+      clean.feedback = [];
       clean.warehouseShiftClosed = false;
 
       // Catálogos base precargados (3 Productores, 2 Transportistas, 4 Especies/Variedades, 3 Tipos de Embalaje)
@@ -1039,6 +1059,16 @@
       return Number(n).toLocaleString('es-CL');
     }
 
+    // Escapa texto libre ingresado por usuarios (reclamos/valoraciones) antes de pintarlo en pantalla
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function getNextLotId() {
       const nextNum = appState.lots.length + 1;
       return `REC-2026-${String(nextNum).padStart(3, '0')}`;
@@ -1194,12 +1224,36 @@
           }
         });
 
+      // 4. HU-25 · Reclamos abiertos ingresados por exportadores
+      (appState.feedback || [])
+        .filter((f) => f.type === 'RECLAMO' && f.status === 'ABIERTO')
+        .forEach((f) => {
+          const id = `ALT-CLM-${f.id}`;
+          if (!appState.resolvedAlerts.includes(id)) {
+            alerts.push({
+              id,
+              severity: f.priority === 'ALTA' ? 'ALTA' : 'MEDIA',
+              category: `RECLAMO EXPORTADOR · PRIORIDAD ${f.priority}`,
+              title: `${f.id} · ${escapeHtml(f.category)} (${escapeHtml(f.exporter)})`,
+              detail: `Ref. ${escapeHtml(f.reference)} · ${escapeHtml(f.description)}`,
+            });
+          }
+        });
+
       return alerts;
     }
 
     function resolveOperationalAlert(alertId) {
       if (!appState.resolvedAlerts.includes(alertId)) {
         appState.resolvedAlerts.push(alertId);
+        // HU-25 · Gestionar la alerta de un reclamo lo deja como RESUELTO para el exportador
+        if (alertId.startsWith('ALT-CLM-')) {
+          const claim = (appState.feedback || []).find((f) => `ALT-CLM-${f.id}` === alertId);
+          if (claim) {
+            claim.status = 'RESUELTO';
+            claim.resolution = `Gestionado por ${getActiveProfile().name} (${getActiveProfile().role}) · ${nowTimeStr()}`;
+          }
+        }
         pushAudit('Alerta gestionada', `Resolución registrada para ${alertId}`);
         showToast('Alerta resuelta', 'La notificación fue marcada como gestionada.', 'success');
         openOperationalAlertsModal();
@@ -1226,6 +1280,14 @@
         CERRADA: { bg: 'bg-[#EFF3F0]', text: 'text-[#5C6F65]', dot: 'bg-[#5C6F65]' },
         OBSERVADO: { bg: 'bg-[#FEF3E2]', text: 'text-[#B45309]', dot: 'bg-[#F59E0B]' },
         'STOCK BAJO': { bg: 'bg-[#FEF3E2]', text: 'text-[#B45309]', dot: 'bg-[#F59E0B]' },
+        // HU-24 · Estados de la línea de proceso
+        TERMINADO: { bg: 'bg-[#E6F5EC]', text: 'text-[#157A45]', dot: 'bg-[#22C55E]' },
+        'EN CURSO': { bg: 'bg-[#EBF3FA]', text: 'text-[#2563EB]', dot: 'bg-[#3B82F6]' },
+        DETENIDO: { bg: 'bg-[#FDECEC]', text: 'text-[#C82333]', dot: 'bg-[#EF4444]' },
+        // HU-25 · Estados de valoraciones y reclamos
+        ABIERTO: { bg: 'bg-[#FEF3E2]', text: 'text-[#B45309]', dot: 'bg-[#F59E0B]' },
+        RESUELTO: { bg: 'bg-[#E6F5EC]', text: 'text-[#157A45]', dot: 'bg-[#22C55E]' },
+        REGISTRADA: { bg: 'bg-[#F3E8FF]', text: 'text-[#6D28D9]', dot: 'bg-[#8B5CF6]' },
       };
       const cfg = map[status] || map.PENDIENTE;
       return `
@@ -3332,6 +3394,192 @@
        10. CONSULTA INTEGRAL DE TRAZABILIDAD PUNTA A PUNTA & ALERTAS OPERACIONALES
        ========================================================================== */
 
+    /* --------------------------------------------------------------------------
+       HU-24 · LÍNEA DE PROCESO EN LA CONSULTA DE TRAZABILIDAD
+       Calcula el estado de cada etapa (Recepción → Calidad → Proceso →
+       Paletizado/Frío → Despacho) para identificar rápido qué está terminado.
+       -------------------------------------------------------------------------- */
+    const PROCESS_STEP_STYLES = {
+      TERMINADO: { circle: 'bg-[#157A45] border-[#157A45] text-white', label: 'text-[#157A45]', icon: '✓', bar: 'bg-[#157A45]' },
+      'EN CURSO': { circle: 'bg-[#EBF3FA] border-[#2563EB] text-[#2563EB] animate-pulse', label: 'text-[#2563EB]', icon: '●', bar: 'bg-[#C8D4CC]' },
+      DETENIDO: { circle: 'bg-[#FDECEC] border-[#C82333] text-[#C82333]', label: 'text-[#C82333]', icon: '!', bar: 'bg-[#C8D4CC]' },
+      PENDIENTE: { circle: 'bg-white border-[#C8D4CC] text-[#9AA9A0]', label: 'text-[#9AA9A0]', icon: '○', bar: 'bg-[#E2E8E4]' },
+    };
+
+    function computeProcessLine(lot, pallet = null) {
+      const orders = appState.orders.filter((o) => o.lotId === lot.id);
+      const scopePallets = pallet ? [pallet] : appState.pallets.filter((p) => p.lotId === lot.id);
+      const scopeIds = scopePallets.map((p) => p.id);
+      const dispatches = appState.dispatchOrders.filter((d) => d.assignedPallets.some((id) => scopeIds.includes(id)));
+      const steps = [];
+
+      // 1. Recepción y pesaje en romana
+      steps.push({
+        label: 'Recepción',
+        status: lot.weightKg > 0 ? 'TERMINADO' : 'EN CURSO',
+        detail: lot.weightKg > 0 ? `${fmtNum(lot.weightKg)} kg netos · ${lot.bins} bins` : 'Pesaje en curso',
+      });
+
+      // 2. Control de calidad fitosanitario
+      const qualityMap = {
+        ACEPTADO: { status: 'TERMINADO', detail: 'Lote aceptado' },
+        PENDIENTE: { status: 'EN CURSO', detail: 'En laboratorio' },
+        RECEPCIONADO: { status: 'EN CURSO', detail: 'En laboratorio' },
+        OBSERVADO: { status: 'DETENIDO', detail: 'Lote observado' },
+        RECHAZADO: { status: 'DETENIDO', detail: 'Lote rechazado' },
+      };
+      steps.push({ label: 'Calidad', ...(qualityMap[lot.status] || qualityMap.PENDIENTE) });
+
+      // 3. Órdenes de proceso / empaque
+      const closedOrders = orders.filter((o) => o.status === 'CERRADA').length;
+      if (orders.length === 0) {
+        steps.push({
+          label: 'Proceso',
+          status: 'PENDIENTE',
+          detail: lot.status === 'ACEPTADO' ? 'Sin orden asignada' : 'No habilitado',
+        });
+      } else if (closedOrders === orders.length) {
+        steps.push({ label: 'Proceso', status: 'TERMINADO', detail: `${closedOrders} orden(es) cerrada(s)` });
+      } else {
+        steps.push({ label: 'Proceso', status: 'EN CURSO', detail: `${closedOrders}/${orders.length} órdenes cerradas` });
+      }
+
+      // 4. Paletizado, etiqueta QR y frigorífico
+      const blocked = scopePallets.filter((p) => p.status === 'BLOQUEADO').length;
+      if (scopePallets.length === 0) {
+        steps.push({ label: 'Paletizado y frío', status: 'PENDIENTE', detail: 'Sin pallets emitidos' });
+      } else if (blocked > 0) {
+        steps.push({ label: 'Paletizado y frío', status: 'DETENIDO', detail: `${blocked} pallet(s) bloqueado(s)` });
+      } else {
+        steps.push({
+          label: 'Paletizado y frío',
+          status: 'TERMINADO',
+          detail: pallet ? pallet.location : `${scopePallets.length} pallet(s) con QR`,
+        });
+      }
+
+      // 5. Despacho y embarque
+      const shipped = scopePallets.filter((p) => p.status === 'DESPACHADO').length;
+      if (scopePallets.length > 0 && shipped === scopePallets.length) {
+        steps.push({ label: 'Despacho', status: 'TERMINADO', detail: 'Embarcado con guía' });
+      } else if (dispatches.length > 0) {
+        steps.push({
+          label: 'Despacho',
+          status: 'EN CURSO',
+          detail: pallet ? `${dispatches[0].status}` : `${shipped}/${scopePallets.length} pallets embarcados`,
+        });
+      } else {
+        steps.push({ label: 'Despacho', status: 'PENDIENTE', detail: 'Sin embarque asignado' });
+      }
+
+      const done = steps.filter((s) => s.status === 'TERMINADO').length;
+      return { steps, done, total: steps.length, pct: Math.round((done / steps.length) * 100) };
+    }
+
+    function renderProcessLine(line, scopeLabel) {
+      return `
+        <div class="p-4 rounded-xl border border-[#CFE6D8] bg-white mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p class="font-mono text-[11px] font-bold uppercase text-[#157A45]">Línea de proceso · ${scopeLabel}</p>
+            <span class="px-2.5 py-1 rounded-full font-mono text-[11px] font-extrabold ${
+              line.done === line.total ? 'bg-[#0E3B25] text-[#D4EE49]' : 'bg-[#E6F5EC] text-[#157A45]'
+            }">
+              ${line.done} de ${line.total} procesos terminados
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <ol class="flex items-start min-w-[520px]">
+              ${line.steps
+                .map((s, i) => {
+                  const st = PROCESS_STEP_STYLES[s.status];
+                  const isLast = i === line.steps.length - 1;
+                  return `
+                <li class="flex-1 relative flex flex-col items-center text-center px-1" title="${s.label}: ${s.status} · ${s.detail}">
+                  ${
+                    !isLast
+                      ? `<span class="absolute top-[17px] left-1/2 w-full h-1 rounded-full ${st.bar}"></span>`
+                      : ''
+                  }
+                  <span class="relative z-10 w-9 h-9 rounded-full border-2 flex items-center justify-center font-mono text-sm font-extrabold ${st.circle}">${st.icon}</span>
+                  <span class="mt-1.5 text-[11px] font-bold text-[#111C17] leading-tight">${i + 1}. ${s.label}</span>
+                  <span class="font-mono text-[10px] font-extrabold uppercase ${st.label}">${s.status}</span>
+                  <span class="text-[10px] text-[#5C6F65] leading-tight mt-0.5">${s.detail}</span>
+                </li>`;
+                })
+                .join('')}
+            </ol>
+          </div>
+
+          <div class="mt-3 h-2 rounded-full bg-[#E2E8E4] overflow-hidden">
+            <div class="h-full rounded-full bg-[#157A45] transition-all" style="width:${line.pct}%"></div>
+          </div>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] font-bold text-[#5C6F65]">
+            <span><span class="text-[#157A45]">✓</span> Terminado</span>
+            <span><span class="text-[#2563EB]">●</span> En curso</span>
+            <span><span class="text-[#C82333]">!</span> Detenido</span>
+            <span><span class="text-[#9AA9A0]">○</span> Pendiente</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Resumen general: un mini-indicador por lote para ver de un vistazo qué procesos están terminados
+    function renderProcessOverview(lots, restrictToExporter, selectedLotId) {
+      if (lots.length === 0) return '';
+      const dotColor = {
+        TERMINADO: 'bg-[#157A45]',
+        'EN CURSO': 'bg-[#3B82F6]',
+        DETENIDO: 'bg-[#EF4444]',
+        PENDIENTE: 'bg-[#D6DED9]',
+      };
+      const restrictArg = restrictToExporter ? `'${restrictToExporter}'` : 'null';
+      const rows = lots.map((l) => ({ lot: l, line: computeProcessLine(l) }));
+      const finished = rows.filter((r) => r.line.done === r.line.total).length;
+
+      return `
+        <div class="mt-5 pt-4 border-t border-[#E2E8E4]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p class="font-mono text-[11px] font-bold uppercase text-[#111C17]">Estado de procesos por lote (${lots.length})</p>
+            <span class="font-mono text-[11px] font-bold text-[#157A45]">${finished} lote(s) con todos los procesos terminados</span>
+          </div>
+          <div class="space-y-2">
+            ${rows
+              .map(
+                (r) => `
+              <button
+                type="button"
+                onclick="openTraceabilityLookupModal('${r.lot.id}', ${restrictArg})"
+                class="w-full text-left p-3 rounded-xl border ${
+                  r.lot.id === selectedLotId ? 'border-[#157A45] bg-[#F2F9F5]' : 'border-[#E2E8E4] bg-[#F6F8F6] hover:bg-[#EEF3EF]'
+                } flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              >
+                <span class="min-w-0">
+                  <span class="block font-mono text-xs font-bold text-[#111C17]">${r.lot.id}</span>
+                  <span class="block text-[11px] text-[#5C6F65] truncate">${r.lot.species} ${r.lot.variety} · ${r.lot.producer}</span>
+                </span>
+                <span class="flex items-center gap-3 shrink-0">
+                  <span class="flex items-center gap-1">
+                    ${r.line.steps
+                      .map(
+                        (s) => `<span title="${s.label}: ${s.status}" class="w-7 h-2.5 rounded-full ${dotColor[s.status]}"></span>`
+                      )
+                      .join('')}
+                  </span>
+                  <span class="font-mono text-[11px] font-extrabold w-10 text-right ${
+                    r.line.done === r.line.total ? 'text-[#157A45]' : 'text-[#5C6F65]'
+                  }">${r.line.done}/${r.line.total}</span>
+                </span>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+          <p class="mt-2 text-[10px] text-[#5C6F65]">Etapas: Recepción · Calidad · Proceso · Paletizado y frío · Despacho. Haz clic en un lote para ver su detalle.</p>
+        </div>
+      `;
+    }
+
     function openTraceabilityLookupModal(codeQuery = '', restrictToExporter = null) {
       const activeRole = getActiveProfile().id;
       if (activeRole !== 'admin' && activeRole !== 'operator') {
@@ -3373,7 +3621,7 @@
       const root = document.getElementById('modal-container');
       root.innerHTML = `
         <div class="fixed inset-0 z-50 bg-[#082618]/65 backdrop-blur-xs flex items-center justify-center p-4">
-          <div class="bg-white border border-[#E2E8E4] rounded-2xl max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div class="bg-white border border-[#E2E8E4] rounded-2xl max-w-3xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-[#E2E8E4] pb-4 mb-4">
               <div>
                 <span class="font-mono text-[11px] font-bold uppercase text-[#157A45]">
@@ -3401,6 +3649,12 @@
             ${
               lot
                 ? `
+              <!-- HU-24: Línea de proceso del lote/pallet consultado -->
+              ${renderProcessLine(
+                computeProcessLine(lot, clean && pallet && pallet.id === clean ? pallet : null),
+                clean && pallet && pallet.id === clean ? `Pallet ${pallet.id}` : `Lote ${lot.id}`
+              )}
+
               <div class="space-y-3 text-xs">
                 <!-- Nodo 1: Origen Agrícola -->
                 <div class="p-3.5 rounded-xl bg-[#F2F9F5] border border-[#CFE6D8]">
@@ -3463,6 +3717,8 @@
             `
                 : `<p class="text-sm text-[#5C6F65] p-4 bg-[#F6F8F6] rounded-xl">No se encontraron registros autorizados para el código ingresado.</p>`
             }
+
+            ${renderProcessOverview(availableLots, restrictToExporter, lot ? lot.id : '')}
 
             <div class="mt-5 flex justify-end">
               <button type="button" onclick="closeModal()" class="btn-industrial px-6 rounded-xl bg-[#0E3B25] text-white font-semibold text-sm">Cerrar consulta</button>
@@ -3597,7 +3853,8 @@
               <p><strong class="text-[#111C17]">3. Recepción y Empaque:</strong> Romana digital COM-01 con fecha de cosecha inmutable, emisión de etiquetas QR y Reimpresión Controlada.</p>
               <p><strong class="text-[#111C17]">4. Encargado Frigorífico (-2 °C):</strong> Ubicaciones en cámaras con offline SQLite y validación de carga en andén con emisión de Guía de Despacho.</p>
               <p><strong class="text-[#111C17]">5. Bodega de Insumos:</strong> Reposición persistente y Ajuste Manual Post-Cierre autorizado por Administrador.</p>
-              <p><strong class="text-[#111C17]">6. Portal Exportadores:</strong> Acceso aislado por empresa exportadora (Valle Sur S.A. / Andes Export Ltda.).</p>
+              <p><strong class="text-[#111C17]">6. Portal Exportadores:</strong> Acceso aislado por empresa exportadora (Valle Sur S.A. / Andes Export Ltda.), con valoraciones y reclamos de postventa que llegan como alerta a Jefatura de Planta.</p>
+              <p><strong class="text-[#111C17]">Consulta de Trazabilidad:</strong> Incluye una línea de proceso (Recepción → Calidad → Proceso → Paletizado y frío → Despacho) que muestra qué etapas están terminadas.</p>
             </div>
             <div class="pt-2 flex justify-end">
               <button type="button" onclick="closeModal()" class="btn-industrial px-6 rounded-xl bg-[#0E3B25] text-white font-semibold text-sm">Entendido</button>
@@ -6284,6 +6541,314 @@
       `;
     }
 
+    /* --------------------------------------------------------------------------
+       HU-25 · VALORACIONES Y RECLAMOS DEL EXPORTADOR
+       El exportador califica el servicio o ingresa un reclamo sobre sus propios
+       pallets, lotes o embarques. Los reclamos llegan como alerta a Jefatura.
+       -------------------------------------------------------------------------- */
+    const FEEDBACK_CLAIM_CATEGORIES = [
+      'Calidad de la fruta',
+      'Daño en pallet o embalaje',
+      'Etiquetado / código QR',
+      'Atraso en despacho',
+      'Diferencia de cantidad o peso',
+      'Documentación / guía de despacho',
+      'Otro',
+    ];
+    const FEEDBACK_RATING_LABELS = ['', 'Muy malo', 'Malo', 'Regular', 'Bueno', 'Excelente'];
+
+    function getNextFeedbackId(type) {
+      const prefix = type === 'RECLAMO' ? 'RCL' : 'VAL';
+      const count = (appState.feedback || []).filter((f) => f.id.startsWith(prefix)).length + 1;
+      return `${prefix}-2026-${String(count).padStart(3, '0')}`;
+    }
+
+    function renderStars(rating, sizeClass = 'text-base') {
+      return `<span class="${sizeClass} tracking-tight" aria-label="${rating} de 5 estrellas">${[1, 2, 3, 4, 5]
+        .map((n) => `<span class="${n <= rating ? 'text-[#F59E0B]' : 'text-[#D6DED9]'}">★</span>`)
+        .join('')}</span>`;
+    }
+
+    function openExporterFeedbackModal(initialType = 'RECLAMO') {
+      const current = getActiveProfile();
+      const company = current.exporterCompany || 'Valle Sur S.A.';
+      const myLots = appState.lots.filter((l) => l.exporter === company);
+      const myPallets = appState.pallets.filter((p) => p.exporter === company);
+      const myDispatches = appState.dispatchOrders.filter((d) => d.exporter === company);
+
+      const root = document.getElementById('modal-container');
+      root.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-[#082618]/65 backdrop-blur-xs flex items-center justify-center p-4">
+          <div class="bg-white border border-[#E2E8E4] rounded-2xl max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#E2E8E4] pb-4 mb-4">
+              <div>
+                <span class="font-mono text-[11px] font-bold uppercase text-[#6D28D9]">PORTAL EXPORTADOR · ${company.toUpperCase()}</span>
+                <h3 class="text-xl font-extrabold text-[#111C17]">Nueva valoración o reclamo</h3>
+              </div>
+              <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-[#F6F8F6] hover:bg-[#E2E8E4] font-bold">✕</button>
+            </div>
+
+            <form onsubmit="submitExporterFeedback(event)" class="space-y-4">
+              <input type="hidden" id="fb-type" value="${initialType}" />
+              <input type="hidden" id="fb-rating" value="0" />
+
+              <!-- Selector de tipo -->
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="fb-type-VALORACIÓN" onclick="setFeedbackModalType('VALORACIÓN')"
+                  class="btn-industrial rounded-xl border-2 font-bold text-sm">⭐ Valoración</button>
+                <button type="button" id="fb-type-RECLAMO" onclick="setFeedbackModalType('RECLAMO')"
+                  class="btn-industrial rounded-xl border-2 font-bold text-sm">⚠ Reclamo</button>
+              </div>
+
+              <div>
+                <label for="fb-reference" class="block font-mono text-[11px] font-bold uppercase text-[#5C6F65] mb-1">REFERENCIA *</label>
+                <select id="fb-reference" class="field-industrial text-sm" required>
+                  <option value="Servicio general">Servicio general de Planta Sur</option>
+                  ${
+                    myDispatches.length
+                      ? `<optgroup label="Embarques">${myDispatches
+                          .map((d) => `<option value="${d.code}">${d.code} · ${d.status}</option>`)
+                          .join('')}</optgroup>`
+                      : ''
+                  }
+                  ${
+                    myPallets.length
+                      ? `<optgroup label="Pallets">${myPallets
+                          .map((p) => `<option value="Pallet ${p.id}">${p.id} · ${p.species} ${p.variety}</option>`)
+                          .join('')}</optgroup>`
+                      : ''
+                  }
+                  ${
+                    myLots.length
+                      ? `<optgroup label="Lotes">${myLots
+                          .map((l) => `<option value="Lote ${l.id}">${l.id} · ${l.species} ${l.variety} (${l.status})</option>`)
+                          .join('')}</optgroup>`
+                      : ''
+                  }
+                </select>
+              </div>
+
+              <!-- Bloque valoración -->
+              <div id="fb-block-VALORACIÓN" class="space-y-1">
+                <p class="block font-mono text-[11px] font-bold uppercase text-[#5C6F65]">CALIFICACIÓN *</p>
+                <div class="flex items-center gap-1">
+                  ${[1, 2, 3, 4, 5]
+                    .map(
+                      (n) => `<button type="button" id="fb-star-${n}" onclick="setFeedbackRating(${n})" aria-label="${n} estrellas"
+                        class="text-4xl leading-none text-[#D6DED9] hover:scale-110 transition">★</button>`
+                    )
+                    .join('')}
+                  <span id="fb-rating-label" class="ml-2 text-sm font-bold text-[#5C6F65]">Selecciona de 1 a 5</span>
+                </div>
+              </div>
+
+              <!-- Bloque reclamo -->
+              <div id="fb-block-RECLAMO" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="fb-category" class="block font-mono text-[11px] font-bold uppercase text-[#5C6F65] mb-1">MOTIVO *</label>
+                  <select id="fb-category" class="field-industrial text-sm">
+                    ${FEEDBACK_CLAIM_CATEGORIES.map((c) => `<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label for="fb-priority" class="block font-mono text-[11px] font-bold uppercase text-[#5C6F65] mb-1">PRIORIDAD *</label>
+                  <select id="fb-priority" class="field-industrial text-sm">
+                    <option value="BAJA">Baja</option>
+                    <option value="MEDIA" selected>Media</option>
+                    <option value="ALTA">Alta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="fb-description" id="fb-description-label" class="block font-mono text-[11px] font-bold uppercase text-[#5C6F65] mb-1">DESCRIPCIÓN *</label>
+                <textarea id="fb-description" rows="4" maxlength="500" class="field-industrial text-sm"
+                  placeholder="Describe lo ocurrido (mínimo 15 caracteres)..."></textarea>
+                <p id="fb-error" class="hidden text-xs font-bold text-[#C82333] mt-1.5"></p>
+              </div>
+
+              <div class="flex justify-end gap-3 pt-1">
+                <button type="button" onclick="closeModal()" class="btn-industrial px-5 rounded-xl border border-[#D0DBD3] text-[#111C17] font-semibold text-sm">Cancelar</button>
+                <button type="submit" id="fb-submit" class="btn-industrial px-6 rounded-xl bg-[#0E3B25] hover:bg-[#165336] text-white font-bold text-sm">Enviar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      setFeedbackModalType(initialType);
+    }
+
+    function setFeedbackModalType(type) {
+      document.getElementById('fb-type').value = type;
+      ['VALORACIÓN', 'RECLAMO'].forEach((t) => {
+        const btn = document.getElementById(`fb-type-${t}`);
+        const block = document.getElementById(`fb-block-${t}`);
+        const active = t === type;
+        btn.className = `btn-industrial rounded-xl border-2 font-bold text-sm ${
+          active
+            ? t === 'RECLAMO'
+              ? 'border-[#C82333] bg-[#FDECEC] text-[#C82333]'
+              : 'border-[#157A45] bg-[#E6F5EC] text-[#157A45]'
+            : 'border-[#E2E8E4] bg-white text-[#5C6F65]'
+        }`;
+        block.classList.toggle('hidden', !active);
+      });
+      document.getElementById('fb-submit').textContent = type === 'RECLAMO' ? 'Enviar reclamo' : 'Enviar valoración';
+      document.getElementById('fb-description-label').textContent =
+        type === 'RECLAMO' ? 'DESCRIPCIÓN DEL RECLAMO *' : 'COMENTARIO (OPCIONAL)';
+      document.getElementById('fb-error').classList.add('hidden');
+    }
+
+    function setFeedbackRating(n) {
+      document.getElementById('fb-rating').value = n;
+      [1, 2, 3, 4, 5].forEach((i) => {
+        const star = document.getElementById(`fb-star-${i}`);
+        star.classList.toggle('text-[#F59E0B]', i <= n);
+        star.classList.toggle('text-[#D6DED9]', i > n);
+      });
+      document.getElementById('fb-rating-label').textContent = `${n}/5 · ${FEEDBACK_RATING_LABELS[n]}`;
+    }
+
+    function submitExporterFeedback(event) {
+      event.preventDefault();
+      const current = getActiveProfile();
+      const company = current.exporterCompany || 'Valle Sur S.A.';
+      const type = document.getElementById('fb-type').value;
+      const reference = document.getElementById('fb-reference').value;
+      const description = document.getElementById('fb-description').value.trim();
+      const rating = Number(document.getElementById('fb-rating').value);
+      const err = document.getElementById('fb-error');
+
+      const fail = (msg) => {
+        err.textContent = msg;
+        err.classList.remove('hidden');
+      };
+
+      if (type === 'VALORACIÓN' && (rating < 1 || rating > 5)) {
+        return fail('Selecciona una calificación de 1 a 5 estrellas.');
+      }
+      if (type === 'RECLAMO' && description.length < 15) {
+        return fail('El reclamo requiere una descripción de al menos 15 caracteres.');
+      }
+
+      const d = new Date();
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      const entry = {
+        id: getNextFeedbackId(type),
+        type,
+        exporter: company,
+        author: current.name,
+        reference,
+        rating: type === 'VALORACIÓN' ? rating : 0,
+        category: type === 'RECLAMO' ? document.getElementById('fb-category').value : 'Servicio general',
+        priority: type === 'RECLAMO' ? document.getElementById('fb-priority').value : '',
+        description,
+        status: type === 'RECLAMO' ? 'ABIERTO' : 'REGISTRADA',
+        createdAt: `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} · ${nowTimeStr().slice(0, 5)}`,
+        resolution: '',
+      };
+
+      if (!appState.feedback) appState.feedback = [];
+      appState.feedback.unshift(entry);
+
+      if (type === 'RECLAMO') {
+        pushAudit(`Reclamo ${entry.id} ingresado`, `${company} · ${entry.category} · Prioridad ${entry.priority} · Ref. ${reference}`);
+        showToast('Reclamo enviado', `${entry.id} fue notificado a Jefatura de Planta como alerta operacional.`, 'warning');
+      } else {
+        pushAudit(`Valoración ${entry.id} registrada`, `${company} · ${rating}/5 estrellas · Ref. ${reference}`);
+        showToast('Valoración registrada', `Gracias por calificar el servicio (${rating}/5).`, 'success');
+      }
+
+      closeModal();
+      render();
+    }
+
+    function renderExporterFeedbackSection(company) {
+      const mine = (appState.feedback || []).filter((f) => f.exporter === company);
+      const ratings = mine.filter((f) => f.type === 'VALORACIÓN');
+      const openClaims = mine.filter((f) => f.type === 'RECLAMO' && f.status === 'ABIERTO').length;
+      const avg = ratings.length ? ratings.reduce((s, f) => s + f.rating, 0) / ratings.length : 0;
+      const filter = appState.ui.exporterFeedbackFilter || 'TODOS';
+      const shown = mine.filter((f) => (filter === 'TODOS' ? true : f.type === filter));
+
+      const chip = (value, label) => `
+        <button type="button" onclick="appState.ui.exporterFeedbackFilter='${value}'; render();"
+          class="px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold border ${
+            filter === value ? 'bg-[#0E3B25] text-white border-[#0E3B25]' : 'bg-white text-[#5C6F65] border-[#E2E8E4] hover:bg-[#F6F8F6]'
+          }">${label}</button>`;
+
+      return `
+        <section class="card-industrial p-6 mt-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E2E8E4] pb-4 mb-4">
+            <div>
+              <p class="font-mono text-[11px] font-bold uppercase text-[#6D28D9]">POSTVENTA · HU-25</p>
+              <h2 class="text-lg font-bold text-[#111C17]">Valoraciones y reclamos</h2>
+              <p class="text-xs text-[#5C6F65] mt-0.5">Califica el servicio de Planta Sur o informa un problema con tus pallets, lotes o embarques.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openExporterFeedbackModal('VALORACIÓN')"
+                class="btn-industrial px-5 rounded-xl border-2 border-[#157A45] text-[#157A45] hover:bg-[#E6F5EC] font-bold text-sm">⭐ Nueva valoración</button>
+              <button type="button" onclick="openExporterFeedbackModal('RECLAMO')"
+                class="btn-industrial px-5 rounded-xl bg-[#C82333] hover:bg-[#991B1B] text-white font-bold text-sm">⚠ Ingresar reclamo</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="p-4 rounded-xl bg-[#F6F8F6] border border-[#E2E8E4]">
+              <p class="font-mono text-[11px] font-bold uppercase text-[#5C6F65]">VALORACIÓN PROMEDIO</p>
+              <p class="flex items-center gap-2 mt-1">
+                <span class="font-mono text-2xl font-bold text-[#111C17]">${ratings.length ? avg.toFixed(1) : '—'}</span>
+                ${renderStars(Math.round(avg), 'text-lg')}
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F6F8F6] border border-[#E2E8E4]">
+              <p class="font-mono text-[11px] font-bold uppercase text-[#5C6F65]">VALORACIONES ENVIADAS</p>
+              <p class="font-mono text-2xl font-bold text-[#111C17] mt-1">${ratings.length}</p>
+            </div>
+            <div class="p-4 rounded-xl ${openClaims ? 'bg-[#FEF3E2] border-[#FCD34D]' : 'bg-[#F6F8F6] border-[#E2E8E4]'} border">
+              <p class="font-mono text-[11px] font-bold uppercase text-[#5C6F65]">RECLAMOS ABIERTOS</p>
+              <p class="font-mono text-2xl font-bold ${openClaims ? 'text-[#B45309]' : 'text-[#111C17]'} mt-1">${openClaims}</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2 mb-3">
+            ${chip('TODOS', `Todos (${mine.length})`)}
+            ${chip('RECLAMO', 'Reclamos')}
+            ${chip('VALORACIÓN', 'Valoraciones')}
+          </div>
+
+          ${
+            shown.length === 0
+              ? `<div class="p-6 rounded-xl bg-[#F6F8F6] text-center text-sm text-[#5C6F65]">Aún no hay registros en esta categoría.</div>`
+              : `<div class="space-y-3">
+            ${shown
+              .map(
+                (f) => `
+              <div class="p-4 rounded-xl border ${
+                f.type === 'RECLAMO' && f.status === 'ABIERTO' ? 'border-[#FCD34D] bg-[#FFFBF2]' : 'border-[#E2E8E4] bg-[#F6F8F6]'
+              }">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="font-mono text-xs font-bold text-[#111C17]">
+                    ${f.id} · ${f.type === 'RECLAMO' ? `⚠ ${escapeHtml(f.category)}` : renderStars(f.rating, 'text-sm')}
+                  </p>
+                  <div class="flex items-center gap-2">
+                    ${f.priority ? `<span class="font-mono text-[10px] font-bold text-[#5C6F65]">PRIORIDAD ${f.priority}</span>` : ''}
+                    ${renderStatusBadge(f.status)}
+                  </div>
+                </div>
+                <p class="font-mono text-[11px] text-[#5C6F65] mt-1">Ref. ${escapeHtml(f.reference)} · ${f.createdAt}</p>
+                ${f.description ? `<p class="text-sm text-[#111C17] mt-1.5">${escapeHtml(f.description)}</p>` : ''}
+                ${f.resolution ? `<p class="font-mono text-[11px] font-bold text-[#157A45] mt-1.5">✓ ${escapeHtml(f.resolution)}</p>` : ''}
+              </div>
+            `
+              )
+              .join('')}
+          </div>`
+          }
+        </section>
+      `;
+    }
+
     // --- 12.6 PORTAL MULTI-CLIENTE EXPORTADORES CON AISLAMIENTO ESTRICTO (RLS) ---
     function renderExporterView() {
       const current = getActiveProfile();
@@ -6427,6 +6992,8 @@
           </div>`
           }
         </section>
+
+        ${renderExporterFeedbackSection(company)}
       `;
     }
 
