@@ -4,46 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FlowPack — Sistema de Trazabilidad Agroindustrial | FrutalSur Packing S.A.</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- Tipografías Corporativas: Plus Jakarta Sans, Inter y JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            forest: {
-              950: '#082618',
-              900: '#0B3320',
-              850: '#0E3B25',
-              800: '#165336',
-              700: '#1B633F',
-              100: '#E6F5EC',
-              50: '#F2F9F5',
-            },
-            limebrand: {
-              400: '#D4EE49',
-              500: '#C7E636',
-            },
-            canvas: {
-              bg: '#F6F8F6',
-              border: '#E2E8E4',
-              muted: '#5C6F65',
-              ink: '#111C17',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Estilos Tailwind compilados para que el prototipo funcione sin CDN. -->
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Plus Jakarta Sans,Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.inset-y-0{bottom:0;top:0}.-right-32{right:-8rem}.bottom-0{bottom:0}.left-1\/2{left:50%}.left-3\.5{left:.875rem}.right-2{right:.5rem}.right-4{right:1rem}.top-0{top:0}.top-1\/2{top:50%}.top-20{top:5rem}.top-\[17px\]{top:17px}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-bottom:3rem;margin-top:3rem}.my-7{margin-bottom:1.75rem;margin-top:1.75rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.ml-2{margin-left:.5rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[560px\]{height:560px}.h-full{height:100%}.max-h-56{max-height:14rem}.max-h-96{max-height:24rem}.max-h-\[370px\]{max-height:370px}.max-h-\[90vh\]{max-height:90vh}.min-h-\[50px\]{min-height:50px}.min-h-\[52px\]{min-height:52px}.min-h-\[54px\]{min-height:54px}.min-h-\[62px\]{min-height:62px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[560px\]{width:560px}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[520px\]{min-width:520px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[134px\]{max-width:134px}.max-w-\[1440px\]{max-width:1440px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{opacity:0;transform:scale(2)}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.125rem*var(--tw-space-y-reverse));margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.375rem*var(--tw-space-y-reverse));margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.625rem*var(--tw-space-y-reverse));margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.875rem*var(--tw-space-y-reverse));margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-bottom-width:calc(1px*var(--tw-divide-y-reverse));border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)))}.divide-\[\#E2E8E4\]>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 228/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#0E3B25\]{--tw-border-opacity:1;border-color:rgb(14 59 37/var(--tw-border-opacity,1))}.border-\[\#111C17\]{--tw-border-opacity:1;border-color:rgb(17 28 23/var(--tw-border-opacity,1))}.border-\[\#157A45\]{--tw-border-opacity:1;border-color:rgb(21 122 69/var(--tw-border-opacity,1))}.border-\[\#165336\]{--tw-border-opacity:1;border-color:rgb(22 83 54/var(--tw-border-opacity,1))}.border-\[\#1D4ED8\]{--tw-border-opacity:1;border-color:rgb(29 78 216/var(--tw-border-opacity,1))}.border-\[\#2563EB\]{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-\[\#B45309\]{--tw-border-opacity:1;border-color:rgb(180 83 9/var(--tw-border-opacity,1))}.border-\[\#B7E4C7\]{--tw-border-opacity:1;border-color:rgb(183 228 199/var(--tw-border-opacity,1))}.border-\[\#C82333\]{--tw-border-opacity:1;border-color:rgb(200 35 51/var(--tw-border-opacity,1))}.border-\[\#C8D4CC\]{--tw-border-opacity:1;border-color:rgb(200 212 204/var(--tw-border-opacity,1))}.border-\[\#CFE6D8\]{--tw-border-opacity:1;border-color:rgb(207 230 216/var(--tw-border-opacity,1))}.border-\[\#D0DBD3\]{--tw-border-opacity:1;border-color:rgb(208 219 211/var(--tw-border-opacity,1))}.border-\[\#D4EE49\]{--tw-border-opacity:1;border-color:rgb(212 238 73/var(--tw-border-opacity,1))}.border-\[\#D4EE49\]\/30{border-color:rgba(212,238,73,.3)}.border-\[\#E2E8E4\]{--tw-border-opacity:1;border-color:rgb(226 232 228/var(--tw-border-opacity,1))}.border-\[\#F5C2C7\]{--tw-border-opacity:1;border-color:rgb(245 194 199/var(--tw-border-opacity,1))}.border-\[\#FCA5A5\]{--tw-border-opacity:1;border-color:rgb(252 165 165/var(--tw-border-opacity,1))}.border-\[\#FCD34D\]{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.bg-\[\#082618\]\/65{background-color:rgba(8,38,24,.65)}.bg-\[\#082618\]\/70{background-color:rgba(8,38,24,.7)}.bg-\[\#082618\]\/75{background-color:rgba(8,38,24,.75)}.bg-\[\#0E3B25\]{--tw-bg-opacity:1;background-color:rgb(14 59 37/var(--tw-bg-opacity,1))}.bg-\[\#111C17\]{--tw-bg-opacity:1;background-color:rgb(17 28 23/var(--tw-bg-opacity,1))}.bg-\[\#157A45\]{--tw-bg-opacity:1;background-color:rgb(21 122 69/var(--tw-bg-opacity,1))}.bg-\[\#165336\]{--tw-bg-opacity:1;background-color:rgb(22 83 54/var(--tw-bg-opacity,1))}.bg-\[\#1E2923\]{--tw-bg-opacity:1;background-color:rgb(30 41 35/var(--tw-bg-opacity,1))}.bg-\[\#22C55E\]{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-\[\#3B82F6\]{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-\[\#5C6F65\]{--tw-bg-opacity:1;background-color:rgb(92 111 101/var(--tw-bg-opacity,1))}.bg-\[\#7F1D1D\]\/85{background-color:rgba(127,29,29,.85)}.bg-\[\#8B5CF6\]{--tw-bg-opacity:1;background-color:rgb(139 92 246/var(--tw-bg-opacity,1))}.bg-\[\#92400E\]{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.bg-\[\#991B1B\]{--tw-bg-opacity:1;background-color:rgb(153 27 27/var(--tw-bg-opacity,1))}.bg-\[\#B45309\]{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-\[\#C82333\]{--tw-bg-opacity:1;background-color:rgb(200 35 51/var(--tw-bg-opacity,1))}.bg-\[\#C8D4CC\]{--tw-bg-opacity:1;background-color:rgb(200 212 204/var(--tw-bg-opacity,1))}.bg-\[\#D4EE49\]{--tw-bg-opacity:1;background-color:rgb(212 238 73/var(--tw-bg-opacity,1))}.bg-\[\#D4EE49\]\/15{background-color:rgba(212,238,73,.15)}.bg-\[\#D6DDD8\]{--tw-bg-opacity:1;background-color:rgb(214 221 216/var(--tw-bg-opacity,1))}.bg-\[\#D6DED9\]{--tw-bg-opacity:1;background-color:rgb(214 222 217/var(--tw-bg-opacity,1))}.bg-\[\#E0F2FE\]{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-\[\#E2E8E4\]{--tw-bg-opacity:1;background-color:rgb(226 232 228/var(--tw-bg-opacity,1))}.bg-\[\#E6F5EC\]{--tw-bg-opacity:1;background-color:rgb(230 245 236/var(--tw-bg-opacity,1))}.bg-\[\#EBF3FA\]{--tw-bg-opacity:1;background-color:rgb(235 243 250/var(--tw-bg-opacity,1))}.bg-\[\#EEF2FF\]{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-\[\#EF4444\]{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-\[\#EFF3F0\]{--tw-bg-opacity:1;background-color:rgb(239 243 240/var(--tw-bg-opacity,1))}.bg-\[\#EFF6FF\]{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-\[\#F0F7EC\]{--tw-bg-opacity:1;background-color:rgb(240 247 236/var(--tw-bg-opacity,1))}.bg-\[\#F2F9F5\]{--tw-bg-opacity:1;background-color:rgb(242 249 245/var(--tw-bg-opacity,1))}.bg-\[\#F3E8FF\]{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-\[\#F59E0B\]{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-\[\#F6F8F6\]{--tw-bg-opacity:1;background-color:rgb(246 248 246/var(--tw-bg-opacity,1))}.bg-\[\#FDECEC\]{--tw-bg-opacity:1;background-color:rgb(253 236 236/var(--tw-bg-opacity,1))}.bg-\[\#FDF2F2\]{--tw-bg-opacity:1;background-color:rgb(253 242 242/var(--tw-bg-opacity,1))}.bg-\[\#FEF3E2\]{--tw-bg-opacity:1;background-color:rgb(254 243 226/var(--tw-bg-opacity,1))}.bg-\[\#FFFBEB\]{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-\[\#FFFBF2\]{--tw-bg-opacity:1;background-color:rgb(255 251 242/var(--tw-bg-opacity,1))}.bg-\[\#FFFFFF\],.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-\[\#0E3B25\]{--tw-gradient-from:#0e3b25 var(--tw-gradient-from-position);--tw-gradient-to:rgba(14,59,37,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#0B3320\]{--tw-gradient-to:rgba(11,51,32,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#0b3320 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#082618\]{--tw-gradient-to:#082618 var(--tw-gradient-to-position)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-3\.5{padding-bottom:.875rem;padding-top:.875rem}.py-8{padding-bottom:2rem;padding-top:2rem}.pb-2\.5{padding-bottom:.625rem}.pb-24{padding-bottom:6rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-10{padding-left:2.5rem}.pl-4{padding-left:1rem}.pr-1{padding-right:.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-7{padding-top:1.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.06\]{line-height:1.06}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.16em\]{letter-spacing:.16em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#0369A1\]{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-\[\#0E3B25\]{--tw-text-opacity:1;color:rgb(14 59 37/var(--tw-text-opacity,1))}.text-\[\#111C17\]{--tw-text-opacity:1;color:rgb(17 28 23/var(--tw-text-opacity,1))}.text-\[\#157A45\]{--tw-text-opacity:1;color:rgb(21 122 69/var(--tw-text-opacity,1))}.text-\[\#2563EB\]{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-\[\#2F6B1E\]{--tw-text-opacity:1;color:rgb(47 107 30/var(--tw-text-opacity,1))}.text-\[\#3730A3\]{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-\[\#5C6F65\]{--tw-text-opacity:1;color:rgb(92 111 101/var(--tw-text-opacity,1))}.text-\[\#5C6F65\]\/50{color:rgba(92,111,101,.5)}.text-\[\#6D28D9\]{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-\[\#7D8C83\]{--tw-text-opacity:1;color:rgb(125 140 131/var(--tw-text-opacity,1))}.text-\[\#92400E\]{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-\[\#991B1B\]{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-\[\#9AA9A0\]{--tw-text-opacity:1;color:rgb(154 169 160/var(--tw-text-opacity,1))}.text-\[\#B45309\]{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-\[\#C82333\]{--tw-text-opacity:1;color:rgb(200 35 51/var(--tw-text-opacity,1))}.text-\[\#D4EE49\]{--tw-text-opacity:1;color:rgb(212 238 73/var(--tw-text-opacity,1))}.text-\[\#D6DED9\]{--tw-text-opacity:1;color:rgb(214 222 217/var(--tw-text-opacity,1))}.text-\[\#F59E0B\]{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-\[\#FDE047\]{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.text-\[\#FEF2F2\]{--tw-text-opacity:1;color:rgb(254 242 242/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/40{color:hsla(0,0%,100%,.4)}.text-white\/65{color:hsla(0,0%,100%,.65)}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/75{color:hsla(0,0%,100%,.75)}.text-white\/80{color:hsla(0,0%,100%,.8)}.text-white\/85{color:hsla(0,0%,100%,.85)}.text-white\/95{color:hsla(0,0%,100%,.95)}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#0E3B25\]{accent-color:#0e3b25}.opacity-0{opacity:0}.opacity-15{opacity:.15}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_-4px_16px_rgba\(17\2c 28\2c 23\2c 0\.05\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_-4px_16px_rgba\(17\2c 28\2c 23\2c 0\.05\)\]{--tw-shadow:0 -4px 16px rgba(17,28,23,.05);--tw-shadow-colored:0 -4px 16px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-200{transition-duration:.2s}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#0E3B25\]:hover{--tw-border-opacity:1;border-color:rgb(14 59 37/var(--tw-border-opacity,1))}.hover\:border-\[\#157A45\]:hover{--tw-border-opacity:1;border-color:rgb(21 122 69/var(--tw-border-opacity,1))}.hover\:border-\[\#B45309\]:hover{--tw-border-opacity:1;border-color:rgb(180 83 9/var(--tw-border-opacity,1))}.hover\:border-\[\#C82333\]:hover{--tw-border-opacity:1;border-color:rgb(200 35 51/var(--tw-border-opacity,1))}.hover\:bg-\[\#0E3B25\]:hover{--tw-bg-opacity:1;background-color:rgb(14 59 37/var(--tw-bg-opacity,1))}.hover\:bg-\[\#165336\]:hover{--tw-bg-opacity:1;background-color:rgb(22 83 54/var(--tw-bg-opacity,1))}.hover\:bg-\[\#1B633F\]:hover{--tw-bg-opacity:1;background-color:rgb(27 99 63/var(--tw-bg-opacity,1))}.hover\:bg-\[\#92400E\]:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14/var(--tw-bg-opacity,1))}.hover\:bg-\[\#991B1B\]:hover{--tw-bg-opacity:1;background-color:rgb(153 27 27/var(--tw-bg-opacity,1))}.hover\:bg-\[\#C82333\]:hover{--tw-bg-opacity:1;background-color:rgb(200 35 51/var(--tw-bg-opacity,1))}.hover\:bg-\[\#E2E8E4\]:hover{--tw-bg-opacity:1;background-color:rgb(226 232 228/var(--tw-bg-opacity,1))}.hover\:bg-\[\#E6F5EC\]:hover{--tw-bg-opacity:1;background-color:rgb(230 245 236/var(--tw-bg-opacity,1))}.hover\:bg-\[\#EEF3EF\]:hover{--tw-bg-opacity:1;background-color:rgb(238 243 239/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F2F9F5\]:hover{--tw-bg-opacity:1;background-color:rgb(242 249 245/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F6F8F6\]:hover{--tw-bg-opacity:1;background-color:rgb(246 248 246/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F8FAF8\]:hover{--tw-bg-opacity:1;background-color:rgb(248 250 248/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FADBD8\]:hover{--tw-bg-opacity:1;background-color:rgb(250 219 216/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FDECEC\]:hover{--tw-bg-opacity:1;background-color:rgb(253 236 236/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FEF2F2\]:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.hover\:bg-\[\#FEF3E2\]:hover{--tw-bg-opacity:1;background-color:rgb(254 243 226/var(--tw-bg-opacity,1))}.hover\:bg-white\/15:hover{background-color:hsla(0,0%,100%,.15)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:text-\[\#0E3B25\]:hover{--tw-text-opacity:1;color:rgb(14 59 37/var(--tw-text-opacity,1))}.hover\:text-\[\#D4EE49\]:hover{--tw-text-opacity:1;color:rgb(212 238 73/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:text-\[\#0E3B25\]{--tw-text-opacity:1;color:rgb(14 59 37/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:right-2\.5{right:.625rem}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:mr-2\.5{margin-right:.625rem}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-11{height:2.75rem}.sm\:h-16{height:4rem}.sm\:h-4{height:1rem}.sm\:h-5{height:1.25rem}.sm\:h-8{height:2rem}.sm\:h-9{height:2.25rem}.sm\:w-11{width:2.75rem}.sm\:w-4{width:1rem}.sm\:w-44{width:11rem}.sm\:w-5{width:1.25rem}.sm\:w-64{width:16rem}.sm\:w-8{width:2rem}.sm\:w-9{width:2.25rem}.sm\:max-w-\[225px\]{max-width:225px}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-2\.5{gap:.625rem}.sm\:gap-3{gap:.75rem}.sm\:gap-5{gap:1.25rem}.sm\:self-auto{align-self:auto}.sm\:self-center{align-self:center}.sm\:p-12{padding:3rem}.sm\:p-8{padding:2rem}.sm\:px-0{padding-left:0;padding-right:0}.sm\:px-12{padding-left:3rem;padding-right:3rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-3\.5{padding-left:.875rem;padding-right:.875rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pr-5{padding-right:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:inline{display:inline}.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:my-0{margin-bottom:0;margin-top:0}.lg\:flex{display:flex}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-end{align-items:flex-end}.lg\:p-16{padding:4rem}.lg\:px-16{padding-left:4rem;padding-right:4rem}.lg\:text-\[54px\]{font-size:54px}}
+  </style>
 
   <style>
     body {
@@ -249,6 +219,7 @@
 
     function createDefaultState() {
       return {
+        initialExamplesLoaded: true,
         isAuthenticated: false,
         activeProfileId: 'admin',
         loginEmail: '',
@@ -781,22 +752,76 @@
         const saved = JSON.parse(raw);
         if (!saved || typeof saved !== 'object') return defaults;
 
-        return {
+        const state = {
           ...defaults,
           ...saved,
           catalogs: { ...defaults.catalogs, ...(saved.catalogs || {}) },
           ui: { ...defaults.ui, ...(saved.ui || {}) },
         };
+        if (!saved.initialExamplesLoaded && state.dispatchOrders.length === 0) {
+          loadInitialDispatchExample(state, defaults);
+        }
+        state.initialExamplesLoaded = true;
+        return state;
       } catch (e) {
         return defaults;
       }
     }
 
+
+    // Completa una sola vez los datos iniciales de versiones que arrancaban sin embarques.
+    function loadInitialDispatchExample(state, defaults) {
+      const dispatch = defaults.dispatchOrders[0];
+      const examplePallets = defaults.pallets.filter((pallet) => dispatch.assignedPallets.includes(pallet.id));
+      const exampleOrder = defaults.orders.find((order) => order.code === examplePallets[0].orderCode);
+      const exampleLot = defaults.lots.find((lot) => lot.id === exampleOrder.lotId);
+
+      const lotId = state.lots.some((lot) => lot.id === exampleLot.id)
+        ? nextRecordId(state.lots, 'REC-2026-', 1, 3)
+        : exampleLot.id;
+      state.lots.push({ ...exampleLot, id: lotId });
+
+      if (!state.lots.some((lot) => lot.status === 'RECHAZADO')) {
+        const rejected = defaults.lots.find((lot) => lot.status === 'RECHAZADO');
+        const rejectedId = state.lots.some((lot) => lot.id === rejected.id)
+          ? nextRecordId(state.lots, 'REC-2026-', 1, 3)
+          : rejected.id;
+        state.lots.push({ ...rejected, id: rejectedId });
+      }
+
+      const number = state.orders.some((order) => order.number === exampleOrder.number)
+        ? Math.max(...state.orders.map((order) => order.number)) + 1
+        : exampleOrder.number;
+      const orderCode = `Orden #${number}`;
+      state.orders.push({ ...exampleOrder, lotId, number, code: orderCode });
+
+      const assignedPallets = examplePallets.map((pallet) => {
+        const id = state.pallets.some((item) => item.id === pallet.id)
+          ? nextRecordId(state.pallets, 'PLT-2026-', 184, 4)
+          : pallet.id;
+        const gs1Code = pallet.gs1Code
+          .replace(/\(10\)[^(]*/, `(10)${lotId.replaceAll('-', '')}`)
+          .replace(/\(21\)[^(]*/, `(21)${id.replaceAll('-', '')}`);
+        state.pallets.push({ ...pallet, id, lotId, orderCode, gs1Code });
+        return id;
+      });
+      state.dispatchOrders.push({ ...dispatch, assignedPallets });
+    }
+
+    function nextRecordId(records, prefix, first, width) {
+      const last = records.reduce((max, { id }) => {
+        const number = id?.startsWith(prefix) ? Number(id.slice(prefix.length)) : 0;
+        return Number.isInteger(number) ? Math.max(max, number) : max;
+      }, first - 1);
+      return `${prefix}${String(last + 1).padStart(width, '0')}`;
+    }
+
     function saveState() {
       try {
         localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(appState));
+        return true;
       } catch (e) {
-        // Fallback silencioso si la cuota de almacenamiento está llena
+        return false;
       }
     }
 
@@ -1070,8 +1095,7 @@
     }
 
     function getNextLotId() {
-      const nextNum = appState.lots.length + 1;
-      return `REC-2026-${String(nextNum).padStart(3, '0')}`;
+      return nextRecordId(appState.lots, 'REC-2026-', 1, 3);
     }
 
     function getNextOrderNumber() {
@@ -1080,8 +1104,7 @@
     }
 
     function getNextPalletId() {
-      const nextNum = 184 + appState.pallets.length;
-      return `PLT-2026-${String(nextNum).padStart(4, '0')}`;
+      return nextRecordId(appState.pallets, 'PLT-2026-', 184, 4);
     }
 
     function getNextDispatchNumber() {
@@ -3396,83 +3419,68 @@
 
     /* --------------------------------------------------------------------------
        HU-24 · LÍNEA DE PROCESO EN LA CONSULTA DE TRAZABILIDAD
-       Calcula el estado de cada etapa (Recepción → Calidad → Proceso →
-       Paletizado/Frío → Despacho) para identificar rápido qué está terminado.
+       Calcula el estado de cada etapa (Recepción → Calidad → Proceso y empaque →
+       Cámara de frío → Despacho) para identificar rápido qué está terminado.
        -------------------------------------------------------------------------- */
     const PROCESS_STEP_STYLES = {
-      TERMINADO: { circle: 'bg-[#157A45] border-[#157A45] text-white', label: 'text-[#157A45]', icon: '✓', bar: 'bg-[#157A45]' },
+      TERMINADA: { circle: 'bg-[#157A45] border-[#157A45] text-white', label: 'text-[#157A45]', icon: '✓', bar: 'bg-[#157A45]' },
       'EN CURSO': { circle: 'bg-[#EBF3FA] border-[#2563EB] text-[#2563EB] animate-pulse', label: 'text-[#2563EB]', icon: '●', bar: 'bg-[#C8D4CC]' },
-      DETENIDO: { circle: 'bg-[#FDECEC] border-[#C82333] text-[#C82333]', label: 'text-[#C82333]', icon: '!', bar: 'bg-[#C8D4CC]' },
+      BLOQUEADA: { circle: 'bg-[#FDECEC] border-[#C82333] text-[#C82333]', label: 'text-[#C82333]', icon: '!', bar: 'bg-[#C8D4CC]' },
       PENDIENTE: { circle: 'bg-white border-[#C8D4CC] text-[#9AA9A0]', label: 'text-[#9AA9A0]', icon: '○', bar: 'bg-[#E2E8E4]' },
     };
 
+
     function computeProcessLine(lot, pallet = null) {
       const orders = appState.orders.filter((o) => o.lotId === lot.id);
-      const scopePallets = pallet ? [pallet] : appState.pallets.filter((p) => p.lotId === lot.id);
-      const scopeIds = scopePallets.map((p) => p.id);
-      const dispatches = appState.dispatchOrders.filter((d) => d.assignedPallets.some((id) => scopeIds.includes(id)));
-      const steps = [];
+      const pallets = pallet ? [pallet] : appState.pallets.filter((p) => p.lotId === lot.id);
+      const steps = [
+        { label: 'Recepción', status: 'TERMINADA', detail: `${fmtNum(lot.weightKg)} kg netos · ${lot.bins} bins` },
+        { label: 'Calidad', status: 'PENDIENTE', detail: lot.reason || '' },
+        { label: 'Proceso y empaque', status: 'PENDIENTE', detail: '' },
+        { label: 'Cámara de frío', status: 'PENDIENTE', detail: '' },
+        { label: 'Despacho', status: 'PENDIENTE', detail: '' },
+      ];
+      const [, quality, packing, cold, shipping] = steps;
 
-      // 1. Recepción y pesaje en romana
-      steps.push({
-        label: 'Recepción',
-        status: lot.weightKg > 0 ? 'TERMINADO' : 'EN CURSO',
-        detail: lot.weightKg > 0 ? `${fmtNum(lot.weightKg)} kg netos · ${lot.bins} bins` : 'Pesaje en curso',
-      });
+      if (lot.status === 'RECHAZADO' || lot.status === 'OBSERVADO') {
+        quality.status = 'BLOQUEADA';
+      } else if (lot.status === 'ACEPTADO') {
+        quality.status = 'TERMINADA';
+        const closed = orders.filter((o) => o.status === 'CERRADA').length;
+        if (pallet || (orders.length && closed === orders.length)) {
+          packing.status = 'TERMINADA';
+        } else if (closed || pallets.length || orders.some((o) => o.status === 'EN PROCESO')) {
+          packing.status = 'EN CURSO';
+        }
+        if (!pallet && orders.length) packing.detail = `${closed}/${orders.length} órdenes cerradas`;
 
-      // 2. Control de calidad fitosanitario
-      const qualityMap = {
-        ACEPTADO: { status: 'TERMINADO', detail: 'Lote aceptado' },
-        PENDIENTE: { status: 'EN CURSO', detail: 'En laboratorio' },
-        RECEPCIONADO: { status: 'EN CURSO', detail: 'En laboratorio' },
-        OBSERVADO: { status: 'DETENIDO', detail: 'Lote observado' },
-        RECHAZADO: { status: 'DETENIDO', detail: 'Lote rechazado' },
-      };
-      steps.push({ label: 'Calidad', ...(qualityMap[lot.status] || qualityMap.PENDIENTE) });
+        if (pallets.length) {
+          const shipped = pallets.filter((p) => p.status === 'DESPACHADO').length;
+          const stored = pallets.filter((p) => p.status === 'DESPACHADO' ||
+            (p.location.startsWith('Cámara') && p.syncStatus !== 'PENDIENTE SYNC')).length;
+          const pendingSync = pallets.some((p) => p.syncStatus === 'PENDIENTE SYNC');
+          const blocked = pallets.filter((p) => p.status === 'BLOQUEADO');
+          const assigned = pallets.some((p) => p.status === 'ACTIVO' &&
+            appState.dispatchOrders.some((d) => d.status !== 'EMBARCADO' && d.assignedPallets.includes(p.id)));
 
-      // 3. Órdenes de proceso / empaque
-      const closedOrders = orders.filter((o) => o.status === 'CERRADA').length;
-      if (orders.length === 0) {
-        steps.push({
-          label: 'Proceso',
-          status: 'PENDIENTE',
-          detail: lot.status === 'ACEPTADO' ? 'Sin orden asignada' : 'No habilitado',
-        });
-      } else if (closedOrders === orders.length) {
-        steps.push({ label: 'Proceso', status: 'TERMINADO', detail: `${closedOrders} orden(es) cerrada(s)` });
-      } else {
-        steps.push({ label: 'Proceso', status: 'EN CURSO', detail: `${closedOrders}/${orders.length} órdenes cerradas` });
+          cold.status = stored === pallets.length ? 'TERMINADA' : stored || pendingSync ? 'EN CURSO' : 'PENDIENTE';
+          cold.detail = pallet ? (shipped ? 'Paso por cámara completado' : pallet.location) :
+            `${stored}/${pallets.length} pallets con paso por cámara completado`;
+
+          if (shipped === pallets.length) {
+            shipping.status = 'TERMINADA';
+          } else if (blocked.length === pallets.length - shipped) {
+            shipping.status = 'BLOQUEADA';
+          } else if (shipped || assigned) {
+            shipping.status = 'EN CURSO';
+          }
+          shipping.detail = pallet
+            ? blocked[0]?.blockReason || (shipped ? pallet.waybillCode : assigned ? 'Asignado a un embarque' : '')
+            : `${shipped}/${pallets.length} pallets despachados${blocked.length ? ` · ${blocked.length} con bloqueo` : ''}`;
+        }
       }
 
-      // 4. Paletizado, etiqueta QR y frigorífico
-      const blocked = scopePallets.filter((p) => p.status === 'BLOQUEADO').length;
-      if (scopePallets.length === 0) {
-        steps.push({ label: 'Paletizado y frío', status: 'PENDIENTE', detail: 'Sin pallets emitidos' });
-      } else if (blocked > 0) {
-        steps.push({ label: 'Paletizado y frío', status: 'DETENIDO', detail: `${blocked} pallet(s) bloqueado(s)` });
-      } else {
-        steps.push({
-          label: 'Paletizado y frío',
-          status: 'TERMINADO',
-          detail: pallet ? pallet.location : `${scopePallets.length} pallet(s) con QR`,
-        });
-      }
-
-      // 5. Despacho y embarque
-      const shipped = scopePallets.filter((p) => p.status === 'DESPACHADO').length;
-      if (scopePallets.length > 0 && shipped === scopePallets.length) {
-        steps.push({ label: 'Despacho', status: 'TERMINADO', detail: 'Embarcado con guía' });
-      } else if (dispatches.length > 0) {
-        steps.push({
-          label: 'Despacho',
-          status: 'EN CURSO',
-          detail: pallet ? `${dispatches[0].status}` : `${shipped}/${scopePallets.length} pallets embarcados`,
-        });
-      } else {
-        steps.push({ label: 'Despacho', status: 'PENDIENTE', detail: 'Sin embarque asignado' });
-      }
-
-      const done = steps.filter((s) => s.status === 'TERMINADO').length;
+      const done = steps.filter((s) => s.status === 'TERMINADA').length;
       return { steps, done, total: steps.length, pct: Math.round((done / steps.length) * 100) };
     }
 
@@ -3489,13 +3497,13 @@
           </div>
 
           <div class="overflow-x-auto">
-            <ol class="flex items-start min-w-[520px]">
+            <ol aria-label="Etapas de trazabilidad" class="flex items-start min-w-[520px]">
               ${line.steps
                 .map((s, i) => {
                   const st = PROCESS_STEP_STYLES[s.status];
                   const isLast = i === line.steps.length - 1;
                   return `
-                <li class="flex-1 relative flex flex-col items-center text-center px-1" title="${s.label}: ${s.status} · ${s.detail}">
+                <li class="flex-1 relative flex flex-col items-center text-center px-1" title="${s.label}: ${s.status} · ${escapeHtml(s.detail)}">
                   ${
                     !isLast
                       ? `<span class="absolute top-[17px] left-1/2 w-full h-1 rounded-full ${st.bar}"></span>`
@@ -3504,7 +3512,7 @@
                   <span class="relative z-10 w-9 h-9 rounded-full border-2 flex items-center justify-center font-mono text-sm font-extrabold ${st.circle}">${st.icon}</span>
                   <span class="mt-1.5 text-[11px] font-bold text-[#111C17] leading-tight">${i + 1}. ${s.label}</span>
                   <span class="font-mono text-[10px] font-extrabold uppercase ${st.label}">${s.status}</span>
-                  <span class="text-[10px] text-[#5C6F65] leading-tight mt-0.5">${s.detail}</span>
+                  <span class="text-[10px] text-[#5C6F65] leading-tight mt-0.5">${escapeHtml(s.detail)}</span>
                 </li>`;
                 })
                 .join('')}
@@ -3515,9 +3523,9 @@
             <div class="h-full rounded-full bg-[#157A45] transition-all" style="width:${line.pct}%"></div>
           </div>
           <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] font-bold text-[#5C6F65]">
-            <span><span class="text-[#157A45]">✓</span> Terminado</span>
+            <span><span class="text-[#157A45]">✓</span> Terminada</span>
             <span><span class="text-[#2563EB]">●</span> En curso</span>
-            <span><span class="text-[#C82333]">!</span> Detenido</span>
+            <span><span class="text-[#C82333]">!</span> Bloqueada</span>
             <span><span class="text-[#9AA9A0]">○</span> Pendiente</span>
           </div>
         </div>
@@ -3528,9 +3536,9 @@
     function renderProcessOverview(lots, restrictToExporter, selectedLotId) {
       if (lots.length === 0) return '';
       const dotColor = {
-        TERMINADO: 'bg-[#157A45]',
+        TERMINADA: 'bg-[#157A45]',
         'EN CURSO': 'bg-[#3B82F6]',
-        DETENIDO: 'bg-[#EF4444]',
+        BLOQUEADA: 'bg-[#EF4444]',
         PENDIENTE: 'bg-[#D6DED9]',
       };
       const restrictArg = restrictToExporter ? `'${restrictToExporter}'` : 'null';
@@ -3575,7 +3583,7 @@
               )
               .join('')}
           </div>
-          <p class="mt-2 text-[10px] text-[#5C6F65]">Etapas: Recepción · Calidad · Proceso · Paletizado y frío · Despacho. Haz clic en un lote para ver su detalle.</p>
+          <p class="mt-2 text-[10px] text-[#5C6F65]">Etapas: Recepción · Calidad · Proceso y empaque · Cámara de frío · Despacho. Haz clic en un lote para ver su detalle.</p>
         </div>
       `;
     }
@@ -3637,7 +3645,7 @@
               <input
                 id="modal-trace-search"
                 type="text"
-                value="${clean}"
+                value="${escapeHtml(clean)}"
                 placeholder="Ingresa ID Pallet (PLT-2026-0184) o Lote (REC-2026-001)..."
                 class="field-industrial font-mono text-xs"
               />
@@ -6709,10 +6717,43 @@
       document.getElementById('fb-rating-label').textContent = `${n}/5 · ${FEEDBACK_RATING_LABELS[n]}`;
     }
 
+    function createExporterFeedbackEntry({ type, reference, dispatchNumber, rating, description, category, priority }) {
+      const current = getActiveProfile();
+      const d = new Date();
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      return {
+        id: getNextFeedbackId(type),
+        type,
+        exporter: current.exporterCompany,
+        author: current.name,
+        reference,
+        ...(dispatchNumber === undefined ? {} : { dispatchNumber }),
+        rating: type === 'VALORACIÓN' ? rating : 0,
+        category,
+        priority,
+        description,
+        status: type === 'RECLAMO' ? 'ABIERTO' : 'REGISTRADA',
+        createdAt: `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} · ${nowTimeStr().slice(0, 5)}`,
+        resolution: '',
+      };
+    }
+
+    function saveExporterFeedbackEntry(entry) {
+      if (!appState.feedback) appState.feedback = [];
+      appState.feedback.unshift(entry);
+      if (!saveState()) {
+        appState.feedback.shift();
+        return false;
+      }
+      const title = entry.type === 'RECLAMO' ? 'Reclamo ingresado' : 'Valoración registrada';
+      pushAudit(`${title} · ${entry.id}`, `${entry.exporter} · Ref. ${escapeHtml(entry.reference)}`);
+      return true;
+    }
+
     function submitExporterFeedback(event) {
       event.preventDefault();
-      const current = getActiveProfile();
-      const company = current.exporterCompany || 'Valle Sur S.A.';
+      const company = getActiveProfile().exporterCompany;
+      if (!appState.isAuthenticated || !company) return;
       const type = document.getElementById('fb-type').value;
       const reference = document.getElementById('fb-reference').value;
       const description = document.getElementById('fb-description').value.trim();
@@ -6724,41 +6765,32 @@
         err.classList.remove('hidden');
       };
 
-      if (type === 'VALORACIÓN' && (rating < 1 || rating > 5)) {
+      if (type === 'VALORACIÓN' && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
         return fail('Selecciona una calificación de 1 a 5 estrellas.');
       }
       if (type === 'RECLAMO' && description.length < 15) {
         return fail('El reclamo requiere una descripción de al menos 15 caracteres.');
       }
 
-      const d = new Date();
-      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-      const entry = {
-        id: getNextFeedbackId(type),
+      const dispatch = appState.dispatchOrders.find((d) => d.exporter === company && d.code === reference);
+      const entry = createExporterFeedbackEntry({
         type,
-        exporter: company,
-        author: current.name,
         reference,
-        rating: type === 'VALORACIÓN' ? rating : 0,
+        dispatchNumber: dispatch?.number,
+        rating,
+        description,
         category: type === 'RECLAMO' ? document.getElementById('fb-category').value : 'Servicio general',
         priority: type === 'RECLAMO' ? document.getElementById('fb-priority').value : '',
-        description,
-        status: type === 'RECLAMO' ? 'ABIERTO' : 'REGISTRADA',
-        createdAt: `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} · ${nowTimeStr().slice(0, 5)}`,
-        resolution: '',
-      };
-
-      if (!appState.feedback) appState.feedback = [];
-      appState.feedback.unshift(entry);
-
-      if (type === 'RECLAMO') {
-        pushAudit(`Reclamo ${entry.id} ingresado`, `${company} · ${entry.category} · Prioridad ${entry.priority} · Ref. ${reference}`);
-        showToast('Reclamo enviado', `${entry.id} fue notificado a Jefatura de Planta como alerta operacional.`, 'warning');
-      } else {
-        pushAudit(`Valoración ${entry.id} registrada`, `${company} · ${rating}/5 estrellas · Ref. ${reference}`);
-        showToast('Valoración registrada', `Gracias por calificar el servicio (${rating}/5).`, 'success');
+      });
+      if (!saveExporterFeedbackEntry(entry)) {
+        return fail('El almacenamiento local del navegador no está disponible.');
       }
 
+      if (type === 'RECLAMO') {
+        showToast('Reclamo enviado', `${entry.id} fue notificado a Jefatura de Planta como alerta operacional.`, 'warning');
+      } else {
+        showToast('Valoración registrada', `Gracias por calificar el servicio (${rating}/5).`, 'success');
+      }
       closeModal();
       render();
     }
@@ -6850,6 +6882,117 @@
     }
 
     // --- 12.6 PORTAL MULTI-CLIENTE EXPORTADORES CON AISLAMIENTO ESTRICTO (RLS) ---
+    function getOwnDispatch(dispatchNumber) {
+      const company = getActiveProfile().exporterCompany;
+      if (!appState.isAuthenticated || !company) return null;
+      return appState.dispatchOrders.find((d) => d.number === dispatchNumber && d.exporter === company);
+    }
+
+    function openExporterDispatch(dispatchNumber, confirmation = '') {
+      const dispatch = getOwnDispatch(dispatchNumber);
+      if (!dispatch) return;
+      const feedback = (appState.feedback || []).filter((entry) =>
+        entry.exporter === dispatch.exporter &&
+        (entry.dispatchNumber === dispatch.number || (!entry.dispatchNumber && entry.reference === dispatch.code))
+      );
+      for (const entry of appState.dispatchFeedback || []) {
+        if (entry.dispatchNumber === dispatch.number && entry.exporter === dispatch.exporter) {
+          feedback.push({
+            type: entry.type === 'rating' ? 'VALORACIÓN' : 'RECLAMO',
+            rating: entry.score,
+            description: entry.description,
+          });
+        }
+      }
+      document.getElementById('modal-container').innerHTML = `
+        <div class="fixed inset-0 z-50 bg-[#082618]/65 flex items-center justify-center p-4">
+          <div role="dialog" aria-modal="true" aria-labelledby="export-dispatch-title"
+            class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 border-b border-[#E2E8E4] pb-4">
+              <div>
+                <h3 id="export-dispatch-title" class="text-xl font-extrabold">Despacho #${dispatch.number}</h3>
+                <p class="text-sm text-[#5C6F65] mt-1">${escapeHtml(dispatch.destination)}</p>
+                <p class="text-xs text-[#5C6F65] mt-1">${escapeHtml(dispatch.transport)} · ${dispatch.assignedPallets.length} pallets</p>
+                <div class="mt-2">${renderStatusBadge(dispatch.status)}</div>
+              </div>
+              <button type="button" aria-label="Cerrar detalle" onclick="closeModal()" class="w-9 h-9 rounded-xl bg-[#F6F8F6] font-bold">✕</button>
+            </div>
+
+            <p role="status" class="text-sm font-semibold text-[#157A45] ${confirmation ? 'mt-4' : ''}">${escapeHtml(confirmation)}</p>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <form onsubmit="saveDispatchFeedback(event, ${dispatch.number}, 'rating')" class="flex flex-col gap-2 rounded-xl border border-[#E2E8E4] p-4">
+                <h4 class="text-sm font-bold">Valorar el servicio</h4>
+                <label for="dispatch-rating" class="text-xs font-semibold">Calificación de 1 a 5</label>
+                <select id="dispatch-rating" name="rating" required class="field-industrial text-sm">
+                  <option value="">Selecciona una nota</option>
+                  ${[1, 2, 3, 4, 5].map((score) => `<option value="${score}">${score} de 5</option>`).join('')}
+                </select>
+                <button type="submit" class="btn-industrial mt-auto px-3 rounded-xl bg-[#0E3B25] text-white text-xs font-bold">Guardar valoración</button>
+              </form>
+              <form onsubmit="saveDispatchFeedback(event, ${dispatch.number}, 'complaint')" class="flex flex-col gap-2 rounded-xl border border-[#E2E8E4] p-4">
+                <h4 class="text-sm font-bold">Registrar un reclamo</h4>
+                <label for="dispatch-complaint" class="text-xs font-semibold">Describe el problema</label>
+                <textarea id="dispatch-complaint" name="complaint" required maxlength="500" rows="3"
+                  class="w-full rounded-lg border border-[#D0DBD3] p-2 text-sm"></textarea>
+                <button type="submit" class="btn-industrial mt-auto px-3 rounded-xl bg-[#0E3B25] text-white text-xs font-bold">Guardar reclamo</button>
+              </form>
+            </div>
+
+            ${feedback.length ? `
+              <section class="mt-5">
+                <h4 class="text-sm font-bold mb-2">Registros del despacho #${dispatch.number}</h4>
+                <ul class="space-y-2">
+                  ${feedback.map((entry) => `
+                    <li class="rounded-lg bg-[#F6F8F6] p-2.5 text-xs break-words whitespace-pre-wrap"><strong>${entry.type === 'VALORACIÓN' ? 'Valoración' : 'Reclamo'}</strong> · ${entry.type === 'VALORACIÓN' ? `${entry.rating}/5` : escapeHtml(entry.description)}</li>
+                  `).join('')}
+                </ul>
+              </section>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveDispatchFeedback(event, dispatchNumber, type) {
+      event.preventDefault();
+      const dispatch = getOwnDispatch(dispatchNumber);
+      if (!dispatch || !['rating', 'complaint'].includes(type)) return;
+
+      const form = event.currentTarget;
+      const field = form.elements.namedItem(type);
+      const value = field.value.trim();
+      const score = Number(value);
+
+      if (type === 'rating' && (!Number.isInteger(score) || score < 1 || score > 5)) {
+        showToast('Falta la calificación', 'Selecciona una calificación de 1 a 5.', 'warning');
+        return;
+      }
+      if (type === 'complaint' && (!value || value.length > 500)) {
+        showToast('Revisa el reclamo', 'Ingresa una descripción de 1 a 500 caracteres.', 'warning');
+        field.focus();
+        return;
+      }
+
+      const entryType = type === 'rating' ? 'VALORACIÓN' : 'RECLAMO';
+      const entry = createExporterFeedbackEntry({
+        type: entryType,
+        reference: dispatch.code,
+        dispatchNumber: dispatch.number,
+        rating: score,
+        description: type === 'complaint' ? value : '',
+        category: type === 'complaint' ? 'Otro' : 'Servicio general',
+        priority: type === 'complaint' ? 'MEDIA' : '',
+      });
+      if (!saveExporterFeedbackEntry(entry)) {
+        showToast('No se guardó el registro', 'El almacenamiento local del navegador no está disponible.', 'danger');
+        return;
+      }
+      const confirmation = type === 'rating' ? 'Valoración guardada' : 'Reclamo registrado';
+      render();
+      openExporterDispatch(dispatch.number, `${confirmation} en el despacho #${dispatch.number}.`);
+    }
+
     function renderExporterView() {
       const current = getActiveProfile();
       const company = current.exporterCompany || 'Valle Sur S.A.';
@@ -6966,6 +7109,28 @@
             </div>
           `
           }
+        </section>
+
+        <section class="card-industrial p-6 mb-6">
+          <h2 class="text-lg font-bold text-[#111C17] mb-4">Mis despachos</h2>
+          ${myDispatches.length ? `
+            <ul class="space-y-2">
+              ${myDispatches.map((d) => `
+                <li class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8E4] p-3.5">
+                  <div>
+                    <p class="text-sm font-bold">Despacho #${d.number}</p>
+                    <p class="text-xs text-[#5C6F65]">${escapeHtml(d.destination)}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${renderStatusBadge(d.status)}
+                    <button type="button" onclick="openExporterDispatch(${d.number})"
+                      aria-label="Ver detalle del despacho #${d.number}"
+                      class="px-3.5 py-2 rounded-lg bg-[#0E3B25] text-white text-xs font-bold">Ver detalle</button>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          ` : '<p class="text-sm text-[#5C6F65]">Tu empresa aún no tiene despachos asociados.</p>'}
         </section>
 
         <section class="card-industrial p-6">
